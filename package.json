@@ -1,0 +1,19 @@
+{
+  "name": "fourfold-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Desktop app (Tauri 2) bundling the fourfold-parallel frontend and the bible-api backend",
+  "scripts": {
+    "setup": "npm install && npm --prefix fourfold-parallel install && npm run prepare:backend",
+    "prepare:backend": "node scripts/prepare-backend.mjs",
+    "frontend:dev": "node scripts/frontend.mjs dev",
+    "frontend:build": "node scripts/frontend.mjs build",
+    "dev": "tauri dev",
+    "build": "npm run prepare:backend && tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}
