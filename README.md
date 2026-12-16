@@ -4,8 +4,8 @@ A Tauri 2 desktop app that packages two existing projects, included as git submo
 
 | Submodule | Repo | Role |
 |---|---|---|
-| `fourfold-parallel/` | `git@github.com:tonussi/fourfold-parallel.git` (branch `desktop`) | React/Vite UI, served from the app bundle |
-| `bible-api/` | `git@github.com:tonussi/bible-api.git` (branch `desktop`) | Express + Socket.IO API, run as a Node sidecar |
+| `fourfold-parallel/` | `git@github.com:tonussi/fourfold-parallel.git` (branch `dev`) | React/Vite UI, served from the app bundle |
+| `bible-api/` | `git@github.com:tonussi/bible-api.git` (branch `dev`) | Express + Socket.IO API, run as a Node sidecar |
 
 ## Getting the code
 
@@ -13,7 +13,7 @@ A Tauri 2 desktop app that packages two existing projects, included as git submo
 git clone --recurse-submodules <this repo's URL>
 ```
 
-In an existing clone, run `git submodule update --init`. Both submodules track their `desktop`
+In an existing clone, run `git submodule update --init`. Both submodules track their `dev`
 branch (see `.gitmodules`). To move them to the latest commit on that branch:
 
 ```bash
@@ -57,7 +57,7 @@ npm run build          # .deb and .AppImage in src-tauri/target/release/bundle/
 dependencies (minus musl-only native prebuilds, which break the AppImage bundler), and copies
 Node into `src-tauri/binaries/`. Re-run it after changing the backend.
 
-## Changes made to the two repos (branch `desktop`)
+## Changes made to the two repos (branch `dev`)
 
 - **bible-api**: `lib/MemoryQueue.js` + `QUEUE_DRIVER=memory` in `workers.js`; bull-board only with
   Redis; optional `HOST`, `USERS_DB_PATH`, `LOG_DIR` env vars; `desktop.js` entry;

@@ -1,8 +1,8 @@
 [submodule "bible-api"]
 	path = bible-api
 	url = git@github.com:tonussi/bible-api.git
-	branch = desktop
+	branch = dev
 [submodule "fourfold-parallel"]
 	path = fourfold-parallel
 	url = git@github.com:tonussi/fourfold-parallel.git
-	branch = desktop
+	branch = dev
