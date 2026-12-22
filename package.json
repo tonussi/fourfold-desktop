@@ -9,7 +9,7 @@
     "prepare:backend": "node scripts/prepare-backend.mjs",
     "frontend:dev": "node scripts/frontend.mjs dev",
     "frontend:build": "node scripts/frontend.mjs build",
-    "dev": "tauri dev",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run prepare:backend && tauri build",
     "tauri": "tauri"
   },
