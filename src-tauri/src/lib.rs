@@ -6,8 +6,20 @@ use tauri::{Manager, RunEvent};
 use tauri_plugin_shell::process::{CommandChild, CommandEvent};
 use tauri_plugin_shell::ShellExt;
 
-/// Port of the bundled bible-api. Keep in sync with scripts/config.mjs.
-const API_PORT: u16 = 31001;
+/// Default port of the bundled bible-api. Keep in sync with scripts/config.mjs.
+const DEFAULT_API_PORT: u16 = 31001;
+
+/// Port of the bundled bible-api. A dev session may move it with FOURFOLD_API_PORT
+/// (set by scripts/dev.mjs, which builds the UI for the same port). A release build
+/// ignores the variable, because its UI is compiled for the default port.
+fn api_port() -> u16 {
+    if cfg!(debug_assertions) {
+        if let Some(port) = std::env::var("FOURFOLD_API_PORT").ok().and_then(|p| p.parse().ok()) {
+            return port;
+        }
+    }
+    DEFAULT_API_PORT
+}
 
 /// The running bible-api process, killed when the app exits.
 struct Backend(Mutex<Option<CommandChild>>);
@@ -22,7 +34,7 @@ fn start_backend(app: &tauri::App) -> Result<CommandChild, Box<dyn std::error::E
         .sidecar("node")?
         .arg(api_dir.join("desktop.js"))
         .current_dir(&api_dir)
-        .env("PORT", API_PORT.to_string())
+        .env("PORT", api_port().to_string())
         .env("HOST", "127.0.0.1")
         .env("DATA_DIR", &data_dir)
         .env("NODE_ENV", "production")
@@ -49,7 +61,7 @@ fn start_backend(app: &tauri::App) -> Result<CommandChild, Box<dyn std::error::E
 fn show_when_backend_ready(app: &tauri::App) {
     let Some(window) = app.get_webview_window("main") else { return };
     std::thread::spawn(move || {
-        let addr = SocketAddr::from(([127, 0, 0, 1], API_PORT));
+        let addr = SocketAddr::from(([127, 0, 0, 1], api_port()));
         let deadline = Instant::now() + Duration::from_secs(20);
         while Instant::now() < deadline
             && TcpStream::connect_timeout(&addr, Duration::from_millis(200)).is_err()
